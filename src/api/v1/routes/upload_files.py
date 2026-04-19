@@ -3,6 +3,7 @@ from typing import List, Annotated
 from src.services.upload_service import UploadService
 from src.dto.upload_response import UploadResponse
 from src.dto.upload_error_response import UploadErrorResponse
+import traceback
 
 router = APIRouter()
 
@@ -57,6 +58,8 @@ async def upload_files(
     except Exception as e:
         # Log the full error internally for debugging
         # But return a clean, professional message to the biller
+        print(traceback.format_exc()) 
+        # raise HTTPException(status_code=500, detail=str(e))
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail={
