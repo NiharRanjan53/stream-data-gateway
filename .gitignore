@@ -1,4 +1,45 @@
+# --- Python Virtual Environments ---
 venv/
+.venv/
+env/
+ENV/
+bin/
+lib/
+include/
+
+# --- Python Compiled Files & Caching ---
 __pycache__/
-.env
 *.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Environment Variables (CRITICAL for Security) ---
+.env
+.env.local
+.env.development
+.env.production
+.secrets
+
+# --- IDE Specific Files ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# --- OS Generated Files ---
+.DS_Store
+Thumbs.db
+
+# --- Project Specific Data (Temporary) ---
+# Ignore actual MRO data files if they are in your project folder
+*.pdf
+*.xlsx
+*.csv
+# If you have a local folder for temp S3 uploads
+/temp_data/
