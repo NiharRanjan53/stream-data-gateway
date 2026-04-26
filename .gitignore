@@ -43,3 +43,4 @@ Thumbs.db
 *.csv
 # If you have a local folder for temp S3 uploads
 /temp_data/
+test_files/

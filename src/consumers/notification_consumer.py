@@ -1,12 +1,13 @@
 from kafka import KafkaConsumer
 import json
 
+    
+class NotificationConsumer:
+    topic = "mro-notifications"
 
-class KafkaConsumerService:
-
-    def __init__(self, topic: str, group_id: str = "mro-group"):
+    def __init__(self, group_id: str = "mro-group"):
         self.consumer = KafkaConsumer(
-            topic,
+            self.topic,
             bootstrap_servers="localhost:9092",
             group_id=group_id,
             auto_offset_reset="earliest",
@@ -20,8 +21,3 @@ class KafkaConsumerService:
             print("📩 Received Event:")
             print(message.value)
             print("-" * 50)
-
-
-# if __name__ == "__main__":
-#     consumer = KafkaConsumerService(topic="raw-document-ingested")
-#     consumer.consume()
