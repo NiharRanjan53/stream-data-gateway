@@ -6,7 +6,7 @@ from datetime import datetime
 from src.services.validation_service import validate_files
 from src.services.s3_service import S3Service
 from src.producers.kafka_producer import KafkaProducerService
-from src.events.raw_document_event import RawDocumentIngestedEvent
+from src.events.raw_document_ingestion_events import RawDocumentIngestedEvent
 
 class UploadService:
 
@@ -24,7 +24,7 @@ class UploadService:
             # Step 2: Upload to S3
             s3_paths = self.s3_service.upload_files(files, job_id)
             print("Files uploaded successfully")
-            
+
             # Step 3 (next): Kafka event
             event = RawDocumentIngestedEvent(
                 job_id=job_id,
