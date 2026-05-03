@@ -7,7 +7,7 @@ from src.events.processing_events import DataCleanedEvent
 from src.events.processing_events import MroIngestionFailedEvent
 
 class CleaningConsumer(BaseConsumer):
-    def __init__(self, group_id: str = "mro-cleaning-group12"):
+    def __init__(self, group_id: str = "mro-cleaning-group"):
         super().__init__(topic="raw-document-ingested", group_id=group_id)
         self.cleaner = CleaningService()
         self.s3_manager = S3Service()

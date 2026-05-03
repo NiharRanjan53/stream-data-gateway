@@ -4,6 +4,7 @@ from src.api.v1.api_router import register_routes
 from src.infra.consumer_manager import ConsumerManager
 from src.consumers.cleaning_consumer import CleaningConsumer
 from src.consumers.notification_consumer import NotificationConsumer
+from src.consumers.ingestion_consumer import IngestionConsumer
 
 # @asynccontextmanager
 # async def lifespan(app: FastAPI):
@@ -30,6 +31,7 @@ async def lifespan(app: FastAPI):
     # Register multiple consumers with different topics/groups
     manager.start_consumer(CleaningConsumer())
     manager.start_consumer(NotificationConsumer())
+    manager.start_consumer(IngestionConsumer())
     
     yield
     print("🛑 App shutting down...")
